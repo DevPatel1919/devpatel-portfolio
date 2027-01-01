@@ -853,11 +853,13 @@ svg {
   border-top: 1px solid var(--border);
 }
 .project__links {
+  flex-wrap: wrap;
   display: flex;
   gap: 14px;
   margin-left: auto;
 }
 .project__links a {
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 5px;

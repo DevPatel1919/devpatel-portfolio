@@ -348,22 +348,34 @@ function Carver() {
   )
 }
 
-function Nba() {
+function Court() {
   return (
-    <Frame viewBox="0 0 340 92" label="NBA pipeline: raw games through ETL and feature engineering into models, served to a React dashboard">
-      <Box x={4} y={30} w={62} h={28} label="35k games" at={0} />
-      <Arrow d="M66 44 L78 44" at={1} />
-      <Box x={82} y={30} w={58} h={28} label="ETL" at={2} />
-      <Arrow d="M140 44 L152 44" at={3} />
-      <Box x={156} y={30} w={68} h={28} label="Features" at={4} accent />
-      <Arrow d="M224 44 L236 44" at={5} />
-      <Box x={240} y={30} w={58} h={28} label="Models" at={6} />
+    <Frame viewBox="0 0 340 150" label="Court of All Time architecture: season stats through league-relative features and a model into precomputed static results for the React site, with a separate Worker answering questions on staging">
+      <Box x={4} y={20} w={66} label="Game data" at={0} />
+      <Arrow d="M70 34 L84 34" at={1} />
+      <Box x={88} y={20} w={66} label="Features" at={2} accent />
+      <Arrow d="M154 34 L168 34" at={3} />
+      <Box x={172} y={20} w={66} label="Model" at={4} />
+      <Arrow d="M238 34 L252 34" at={5} />
+      <Box x={256} y={20} w={80} label="React site" at={6} />
       <Late at={7}>
-        <text x={190} y={72} textAnchor="middle" className="arch-key">
-          era-normalized · difference-based
+        <text x={121} y={62} textAnchor="middle" className="arch-key">
+          league-relative
         </text>
-        <text x={269} y={22} textAnchor="middle" className="arch-key">
-          LR · HGB
+        <text x={245} y={12} textAnchor="middle" className="arch-key">
+          precomputed JSON
+        </text>
+      </Late>
+
+      <Box x={88} y={96} w={66} label="Retrieval" at={7} />
+      <Arrow d="M154 110 L168 110" at={8} />
+      <Box x={172} y={96} w={66} label="LLM" at={9} />
+      <Arrow d="M238 110 L252 110" at={10} />
+      <Box x={256} y={96} w={80} label="Grounding" at={11} accent />
+      <Arrow d="M296 96 L296 52" at={12} dashed />
+      <Late at={13}>
+        <text x={212} y={142} textAnchor="middle" className="arch-key">
+          Ask the Court · staging
         </text>
       </Late>
     </Frame>
@@ -375,7 +387,7 @@ const registry: Record<string, () => React.ReactElement> = {
   voice: Voice,
   swapvest: Swapvest,
   carver: Carver,
-  nba: Nba,
+  court: Court,
 }
 
 export function ArchDiagram({ name }: { name: string }) {

@@ -3,7 +3,7 @@ export type Link = { label: string; href: string }
 export const profile = {
   name: 'Dev Patel',
   handle: '@devpatel',
-  role: 'Software Engineer',
+  role: 'Software Engineer / AI Engineer',
   location: 'Florida',
   email: 'devpatel121904@gmail.com',
   github: 'https://github.com/DevPatel1919',
@@ -17,8 +17,8 @@ export const profile = {
 /** The small "Currently" block under the hero. */
 export const now: string[] = [
   'Building AI-powered systems professionally',
-  'Developing Shiftly, a hotel operations platform',
-  'Exploring how production agent systems should be architected',
+  'Running Court of All Time, a live cross-era NBA simulator',
+  'Piloting Shiftly, a hotel operations platform',
 ]
 
 /** Scrolling marquee under the hero. Order is visual, not ranked. */
@@ -38,6 +38,7 @@ export const marquee: string[] = [
   'Docker',
   'Prisma',
   'scikit-learn',
+  'Workers AI',
   'Express',
   'SSE',
   'Cloudflare',
@@ -53,6 +54,10 @@ export const building = {
   body:
     'The part I find most interesting is not getting a model to produce something impressive once. It is the gap between that and a system that does real work reliably, on inputs nobody anticipated, without a person watching it. Most of what I am learning right now lives in that gap.',
   questions: [
+    {
+      q: 'Which model should do which job?',
+      a: 'I compared Claude with a self-hosted DeepSeek at work. Claude was usually much better at tasks that need deeper reasoning; the local DeepSeek was much faster at carrying out the steps. So I keep a hierarchy: Claude orchestrates, DeepSeek executes.',
+    },
     {
       q: 'How should an agent interact with tools?',
       a: 'Tool call surfaces are an API design problem before they are a prompting problem. What an agent can see, what it is allowed to do, and what it gets back all shape behavior more than the system prompt does.',
@@ -104,6 +109,47 @@ export type Project = {
 }
 
 export const projects: Project[] = [
+  {
+    slug: 'court-of-all-time',
+    name: 'Court of All Time',
+    status: 'PRODUCTION',
+    year: '2025 — Present',
+    tagline: 'Pick any two NBA teams from any two seasons since 1985–86 and see who wins.',
+    problem:
+      'Arguing about whether a team from one era beats a team from another is unfalsifiable by design. I wanted to see how far you could get treating it as a modeling problem, then turn the answer into something fans could actually play with.',
+    built:
+      'A live site covering 1,177 team-seasons: head-to-head matchups with win probabilities, a champions bracket, custom tournaments, and a daily three-game pick’em. Behind it is a Python pipeline and a logistic regression model, with results precomputed and served as static files. The newest piece, a question-answering system called Ask the Court, is built and running on staging.',
+    hard:
+      'Raw numbers are not comparable across decades, because pace and scoring move underneath them, so every team is measured against its own season’s league. The other half is not fooling yourself. An early version looked better than it was because its features included the games it was predicting, so now every training feature uses only games that had already been played, and a test enforces it.',
+    learned:
+      'Most of the gains came from features and honest evaluation, not model complexity. After all the experiments, the model that shipped reads two numbers per team: net rating and win percentage, each relative to its league.',
+    stack: [
+      'Python',
+      'scikit-learn',
+      'React',
+      'TypeScript',
+      'Cloudflare Workers',
+      'D1',
+      'Vectorize',
+      'Workers AI',
+      'RAG',
+    ],
+    note: {
+      title: 'Ask the Court, a RAG system measured before launch',
+      body: 'Ask the Court answers questions like “who had the best defense of the 1990s?” with citations to the site’s own data. I added each component one at a time against a fixed set of 245 questions, 98 of them held out. On the held-out set, retrieval recall@5 reached 0.948, up from 0.643 with keyword search alone, and 77% of answers had every expected number right. A grounding check compares each number with the source it cites, then regenerates or strips whatever fails. Rankings are still the weak spot: about half of those questions come back wrong or incomplete. It is on staging, not yet on the public site.',
+    },
+    live: 'https://courtofalltime.win',
+    links: [
+      { label: 'Play it live', href: 'https://courtofalltime.win' },
+      {
+        label: 'RAG evaluation',
+        href: 'https://github.com/DevPatel1919/nbahistoricalmatchups/blob/main/docs/rag/README.md',
+      },
+      { label: 'View source', href: 'https://github.com/DevPatel1919/nbahistoricalmatchups' },
+    ],
+    featured: true,
+    diagram: 'court',
+  },
   {
     slug: 'shiftly',
     name: 'Shiftly',
@@ -182,28 +228,6 @@ export const projects: Project[] = [
     },
     links: [],
     diagram: 'carver',
-  },
-  {
-    slug: 'nba',
-    name: 'NBA Historical Matchups',
-    status: 'EXPERIMENT',
-    year: '2025',
-    tagline: 'Predicting cross-era NBA matchups from 35,000+ historical games.',
-    problem:
-      'Arguing about whether a team from one era beats a team from another is unfalsifiable by design. I wanted to see how far you could get treating it as a modeling problem instead of a debate.',
-    built:
-      'An ETL pipeline over 35,000+ historical NBA games producing team-season profiles, then difference-based matchup features feeding both classification and regression models — logistic regression and histogram gradient boosting — evaluated across hundreds of experiments.',
-    hard:
-      'Cross-era comparison is mostly a feature engineering problem. Raw box-score numbers are not comparable across decades because pace and league scoring environment move underneath them, so the features have to describe a team relative to its own era before any matchup comparison means anything.',
-    learned:
-      'Most of the useful gains came from features, not from model complexity. Gradient boosting did not rescue a badly framed problem, and logistic regression stayed competitive once the features were right.',
-    stack: ['Python', 'pandas', 'scikit-learn', 'Django REST', 'React', 'PostgreSQL'],
-    note: {
-      title: 'Feature engineering over model complexity',
-      body: 'The first honest version of this was not a modeling problem at all — it was a data problem. A 1998 team and a 2018 team do not live in the same statistical universe, so absolute per-game numbers compare badly. Normalizing within era and then building difference-based matchup features did far more for evaluation scores than swapping in a stronger model ever did.',
-    },
-    links: [{ label: 'View source', href: 'https://github.com/DevPatel1919/nbahistoricalmatchups' }],
-    diagram: 'nba',
   },
   {
     slug: 'drycleaners',
@@ -293,12 +317,12 @@ export type ExperienceItem = {
 
 export const experience: ExperienceItem[] = [
   {
-    title: 'Software Developer',
+    title: 'Software Engineer / AI Engineer',
     org: 'United Financial Services — Vitruvix',
     period: 'AUG 2026 — PRESENT',
     current: true,
     detail:
-      'Full-stack and applied AI engineering: AI-powered internal products, agentic workflows, self-hosted LLM infrastructure, retrieval, structured outputs, and the backend APIs behind them.',
+      'Full-stack and applied AI engineering: AI-powered internal products, agentic workflows, self-hosted LLM infrastructure, retrieval, structured outputs, and the backend APIs behind them. Built a validation pipeline for self-hosted LLM responses, and analyzed 730+ model outputs to correct an overstated ~17% issue rate to ~3%.',
     tags: ['Applied AI', 'Agents', 'Backend', 'Full-stack'],
   },
   {
